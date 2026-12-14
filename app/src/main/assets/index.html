@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090b12"><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="manifest.json"><title>Glass — калькулятор</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ambient"></div><main class="app">
+<header><div class="brand"><div class="logo">✳</div><div><strong>glass</strong><small>CALCULATOR</small></div></div><button class="icon-btn" id="settingsBtn" aria-label="Настройки">☷</button></header>
+<section class="topline"><div><span class="eyebrow">ПЯТНИЦА, 14 ДЕКАБРЯ</span><h1 id="greeting">Считай красиво.</h1></div><div class="live"><i></i> <span id="rateStatus">курсы онлайн</span></div></section>
+<nav class="tabs"><button class="tab active" data-view="calc">⌗ <span>Калькулятор</span></button><button class="tab" data-view="currency">⇄ <span>Валюты</span></button></nav>
+<section class="calculator panel" id="calcView">
+<div class="display"><div class="expression" id="expression">&nbsp;</div><div class="result" id="result">0</div><div class="display-foot"><span>STANDARD</span><button id="historyBtn">◷　История</button></div></div>
+<div class="keypad">
+<button class="key utility" data-action="clear">AC</button><button class="key utility" data-action="sign">+/−</button><button class="key utility" data-action="percent">%</button><button class="key operator" data-value="÷">÷</button>
+<button class="key" data-value="7">7</button><button class="key" data-value="8">8</button><button class="key" data-value="9">9</button><button class="key operator" data-value="×">×</button>
+<button class="key" data-value="4">4</button><button class="key" data-value="5">5</button><button class="key" data-value="6">6</button><button class="key operator" data-value="−">−</button>
+<button class="key" data-value="1">1</button><button class="key" data-value="2">2</button><button class="key" data-value="3">3</button><button class="key operator" data-value="+">+</button>
+<button class="key zero" data-value="0">0</button><button class="key" data-value=".">.</button><button class="key equals" data-action="equals">=</button></div></section>
+<section class="currency panel hidden" id="currencyView"><div class="currency-head"><div><span class="eyebrow">КОНВЕРТЕР</span><h2>Курсы валют</h2></div><button class="refresh" id="refresh">↻</button></div><div class="converter"><label>У меня есть</label><div class="convert-row"><input id="amount" type="number" value="1" min="0"><select id="base"></select></div><div class="swap">↓</div><label>Хочу получить</label><div class="convert-row"><div class="converted" id="converted">—</div><select id="target"></select></div></div><div class="list-head"><b>Все валюты</b><div><span id="updated">Обновление…</span></div></div><div class="search"><span>⌕</span><input id="search" placeholder="Поиск валюты или кода"></div><div class="currency-list" id="currencyList"></div><div class="source-note">Курсы обновляются автоматически · источник: open.er-api.com</div></section>
+<footer><span>MADE FOR EVERYDAY</span><span>✳ &nbsp; LIQUID GLASS</span></footer>
+</main>
+<div class="modal hidden" id="settings"><div class="modal-card"><div class="modal-title"><div><span class="eyebrow">ВАШЕ ПРОСТРАНСТВО</span><h2>Настроить вид</h2></div><button class="icon-btn" id="closeSettings">×</button></div><p>Цвет акцента</p><div class="swatches"><button class="swatch" data-color="#a996ff" style="--sw:#a996ff"></button><button class="swatch" data-color="#75e6c4" style="--sw:#75e6c4"></button><button class="swatch" data-color="#ff9cba" style="--sw:#ff9cba"></button><button class="swatch" data-color="#ffc978" style="--sw:#ffc978"></button><button class="swatch" data-color="#8fc8ff" style="--sw:#8fc8ff"></button></div><p>Стекло</p><div class="slider-row"><span>Прозрачность</span><input type="range" id="blur" min="8" max="32" value="18"></div><div class="slider-row"><span>Свечение фона</span><input type="range" id="glow" min="0" max="100" value="65"></div><div class="toggle-row"><div><b>Тактильная отдача</b><small>Лёгкий отклик при нажатии</small></div><input type="checkbox" checked></div><button class="done" id="done">Готово</button></div></div>
+<div class="toast" id="toast"></div><script src="app.js"></script></body></html>
